@@ -35,8 +35,8 @@ Add songs directly to that folder, prefixing filenames with `MENU_` for menus or
 disable tracks in **Settings > Audio > Track List**. To replace a sound effect,
 replace its `.wav` file while keeping the exact filename. Restart to load changes.
 
-**Android:** disable bundled tracks instead of deleting them, since missing files
-are restored. Back up replacements: updates/re-extraction may overwrite them.
+**Android:** keep `assets/extracted.txt`; deleting it requests a fresh extraction,
+which can overwrite custom replacements.
 
 **GBA:** after editing, run `WINDOWS_build.bat` or `bash LINUX_or_MAC_build.sh`
 (requires Python 3 on Linux/macOS) from the release folder to rebuild `Apotris.gba`.
@@ -203,6 +203,20 @@ meson compile -C build-mingw
 The built Apotris ROMs (.elf, .gba) will be in your `build-gba` directory.
 
 The built Apotris executable and its required `assets/` folder will be in your build directories for other builds.
+
+### Universal Android APK
+
+Install Android SDK platform 34, the Android NDK (r25 or newer), Java 17,
+and the normal Meson/CMake/Ninja build tools. Then run:
+
+```sh
+export ANDROID_HOME="$HOME/Android/Sdk"
+export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/25.2.9519653" # adjust to your NDK
+python3 tools/build_android.py --build-dir build-android --buildtype release
+```
+
+Release signing requires `android/keystore.properties`. Without signing keys,
+use `--buildtype debug` to build an installable development APK.
 
 ### PC developer scenarios
 
