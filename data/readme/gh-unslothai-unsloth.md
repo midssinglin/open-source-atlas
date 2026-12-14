@@ -109,6 +109,11 @@ Unsloth works on **Windows, Linux, WSL** and **macOS**. We support **Multi GPU s
 unsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS
 ```
 
+Use `unsloth start claude --lean` or `unsloth start codex --lean` for routine edits on a
+model with a smaller context window. Claude Code starts with Bash, Read, Edit, and Write.
+Codex lean mode requires Codex 0.147.0 or newer. It uses shorter instructions and
+skips optional web search, image viewing, and agent delegation tools.
+
 | Agent | Command |
 | --- | --- |
 | Claude Code | `unsloth start claude` |
@@ -374,7 +379,7 @@ Local flags go after `--local`, e.g. `./install.sh --local --no-rollback` or `.\
 
 Setup also installs [audio.cpp](https://github.com/0xShug0/audio.cpp) (prebuilt by [unslothai/audio.cpp](https://github.com/unslothai/audio.cpp)) for the speech, music and speech-to-text models on the Audio page, in Voice settings and behind `/v1/audio/*`. It is optional and never blocks setup:
 - `UNSLOTH_SKIP_AUDIO_CPP_INSTALL=1` skips it.
-- `UNSLOTH_AUDIO_CPP_ACCELERATOR=cpu` (or `cuda`, `vulkan`, `metal`) picks the bundle instead of auto-detecting.
+- `UNSLOTH_AUDIO_CPP_ACCELERATOR=cpu` (or `cuda`, `vulkan`, `metal`) picks the bundle instead of auto-detecting. On a host with both NVIDIA and AMD cards, `vulkan` runs voice on the AMD card.
 - `AUDIOCPP_SERVER_PATH=/path/to/audiocpp_server` uses your own build.
 
 </details>
