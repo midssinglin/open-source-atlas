@@ -26,7 +26,7 @@ graph LR
         Source(Source<br><br>- Patches<br>- Theming<br>- Settings<br>- Weblate<br>- Build scripts)
         bsys6(bsys6<br><br>New Docker building<br>repository)
         AppImage
-        ArchGentoo["Arch / Gentoo"]
+        Gentoo["Gentoo"]
     end
     end
     Website-->librewolf.net
@@ -40,9 +40,9 @@ graph LR
     bsys6--"Linux binary tarball"--> AppImage
     bsys6--"Linux .deb"--->repo.librewolf.net
     bsys6--"Linux .rpm"--->repo.librewolf.net
-    bsys6--"Linux binary tarball<br>for 'librewolf-bin'"--> ArchGentoo
-    Source--"Source tarball<br>for 'librewolf'"-->ArchGentoo
-    ArchGentoo-->AUR_Overlay["AUR / Overlay"]
+    bsys6--"Linux binary tarball<br>for 'librewolf-bin'"--> Gentoo
+    Source--"Source tarball<br>for 'librewolf'"-->Gentoo
+    Gentoo-->Overlay["Overlay"]
 ```
 
 ### Packages

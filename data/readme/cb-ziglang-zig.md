@@ -8,14 +8,14 @@ https://ziglang.org/
 ## Documentation
 
 If you are looking at this README file in a source tree, please refer to the
-**Release Notes**, **Language Reference**, or **Standard Module
-Documentation** corresponding to the version of Zig that you are using by
-following the appropriate link on the
-[download page](https://ziglang.org/download).
+**Release Notes**, **Language Reference**, **Build System Documentation**, and
+**Standard Module Documentation** corresponding to the version of Zig that you
+are using by following the appropriate link on the
+[download page](https://ziglang.org/download/).
 
-Otherwise, you're looking at a release of Zig, so you can find the language
-reference at `doc/langref.html`, and the standard module documentation by
-running `zig std`, which will open a browser tab.
+Otherwise, you're looking at a release of Zig, and you can access all the
+documentation by running `zig doc`, which will serve the documentation locally
+and open a browser tab for each one.
 
 ## Installation
 
@@ -703,7 +703,7 @@ These artifacts are produced by the compiler when `-femit-docs` is passed.
 
 #### Making Changes
 
-The command `zig std` spawns an HTTP server that provides all the assets
+The command `zig doc std` spawns an HTTP server that provides all the assets
 mentioned above specifically for the standard module.
 
 The server creates the requested files on the fly, including rebuilding
@@ -742,7 +742,7 @@ If the system doesn't find a file named "foo/root.zig" or "foo/foo.zig", it
 will use the first file in the tar as the module root.
 
 You don't typically need to create `sources.tar` yourself, since it is lazily
-provided by the `zig std` HTTP server as well as produced by `-femit-docs`.
+provided by the `zig doc std` HTTP server as well as produced by `-femit-docs`.
 
 
 ## Testing Zig Code With LLDB
